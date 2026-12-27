@@ -1,0 +1,1624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[margin=26mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\definecolor{sea}{HTML}{006766}
+\definecolor{ink}{HTML}{162E43}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Tuomas Peronvuo},pdftitle={Quantized cover times in finite Markov chains}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}TUOMAS PERONVUO\quad / \quad PROBABILITY}
+\fancyhead[R]{\small\sffamily\color{ink}Cycle limits of near-minimal covers}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Tuomas Peronvuo (Independent Researcher)\quad\textbullet\quad 26 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\X}{\mathcal X}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\tv}{d_{\mathrm{TV}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\poi}{\operatorname{Pois}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Id}{\mathrm{Id}}
+\setlength\parskip{2pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\emergencystretch=1.6em
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\sffamily\bfseries PROBABILITY AND MARKOV CHAINS \hfill 26 DECEMBER 2026}
+\par\vspace{7mm}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\UU}{\mathsf U}
+\newcommand{\aaa}{\operatorname{av}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Exp}{\mathrm{Exp}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\ii}{\mathrm{i}}
+\noindent{\LARGE\bfseries\color{ink} Quantized cover times in finite Markov chains\par}
+\vspace{2.5mm}
+\noindent{\large\color{sea} A directed cycle limit theorem at twice Kemeny's constant\par}
+\vspace{2mm}
+\noindent{\sffamily\normalsize\color{ink}\textbf{Tuomas Peronvuo}\quad{\color{sea}Independent Researcher}\par}
+\vspace{2.5mm}
+\noindent\textbf{Abstract.}
+Consider any sequence of finite irreducible Markov chains, started in
+stationarity, whose mean cover time is asymptotic to twice the mean time
+to a stationary target. We show that the possible limiting laws of the
+normalized Poissonized cover time are exactly the mean-one Erlang laws
+of integer shape and the constant one. The second moment of the commute
+time between stationary samples determines the shape. The mechanism
+is geometric. Up to transport of stationary mass, the normalized matrix
+of directed mean hitting times converges along subsequences to that of
+a uniform directed cycle, or to the forward distance on a circle.
+The limit law holds uniformly over initial states. We determine
+the joint law of the discovery times weighted by stationary mass,
+identify the limiting dynamics and spectrum, and prove a converse
+using coverage of a random sample. No reversibility, degree bound, lower bound on stationary masses,
+or increase in the number of states is assumed. Separately, for
+every reversible chain on $n$ states we prove an additive lower bound
+$K+n\log n-O(n\log\log n)$ on the stationary mean cover time and
+a refinement involving returns across time scales.
+
+\section{The limit laws}
+Let $P$ be an irreducible transition matrix on a finite set $V$ of
+size at least two, with stationary law $\pi$. Visits at time zero count.
+Write $T_j$ for the hitting time of $j$, $C=\max_j T_j$, and
+$K=\sum_j\pi_j\E_iT_j$ for Kemeny's constant, independent of $i$.
+The superscript $\mathrm{ct}$ denotes the chain run at the epochs of an
+independent rate-one Poisson process. It preserves all the means just
+defined. Throughout the analytic argument we measure time in units of $K$,
+and put
+\[
+ H_{ij}=\E_i T_j/K,\qquad R_{ij}=H_{ij}+H_{ji},\qquad
+ g_j=\sum_i\pi_i H_{ij},\qquad \Gamma=\E_\pi C/K .
+\]
+Our hypothesis on a sequence of such chains is
+\begin{equation}\label{hyp}
+                          \Gamma\longrightarrow 2 .
+\end{equation}
+Section~\ref{finite} gives a self-contained proof that $\Gamma\ge2$.
+The hypothesis is sharp even at a fixed order.
+
+\begin{thm}[Quantization]\label{quant}
+Under \eqref{hyp}, let $X,Y$ be independent with law $\pi$, and set
+\[
+             v=\Var(R_{XY}/2)=\tfrac14\E R_{XY}^2-1 .
+\]
+Every accumulation point of $v$ belongs to
+$\{1,1/2,1/3,\ldots\}\cup\{0\}$. On any subsequence with $v\to1/r$,
+where $r\in\{1,2,\ldots,\infty\}$ and $1/\infty=0$,
+\begin{equation}\label{erl}
+ \boxed{\quad C^{\mathrm{ct}}/(2K)\ \Longrightarrow\
+    \begin{cases}
+    (E_1+\cdots+E_r)/r,& r<\infty,\\
+    1,&r=\infty,
+    \end{cases}\quad}
+\end{equation}
+where the $E_i$ are independent unit exponentials. The conclusion
+holds for any sequence of starting states and in all positive moments. It also holds for $C/(2K)$ in steps if $K\to\infty$.
+Every listed law occurs with the number of states tending to infinity.
+\end{thm}
+
+In particular the variance of $C^{\rm ct}/(2K)$ differs from $v$ by
+$o(1)$ along the entire sequence. For example, a limiting variance of
+$2/3$ is impossible. No other fixed limiting law occurs even when the chains change at
+every index.
+
+\subsection{The limiting hitting times}
+For $q\ge2$ let $\mathcal X_q=\Z/q\Z$ with uniform measure $\nu_q$.
+Let $\mathcal X_\infty=\R/\Z$ with Lebesgue probability $\nu_\infty$.
+With representatives in $[0,q)$ or $[0,1)$ as appropriate, define
+\begin{equation}\label{kernel}
+ \HH_q(x,y)=\frac{2((y-x)\bmod q)}{q-1},\qquad
+ \HH_\infty(x,y)=2((y-x)\bmod 1).
+\end{equation}
+In units of $K$ the associated process jumps one step forward at rate
+$(q-1)/2$ on the finite cycle. On the circle it moves forward with
+constant speed $1/2$. In either case its mean time to a uniform point
+is one.
+
+For a coupling $\rho$ of $\pi$ and $\nu_q$ draw two independent pairs
+$(I,x),(J,y)$ from $\rho$. Define
+\[
+ d_q(H)=\inf_\rho\left(\E_{\rho\otimes\rho}
+                |H_{IJ}-\HH_q(x,y)|^2\right)^{1/2}.
+\]
+Thus a state may be coupled to a small interval of positions. The
+metric information concerns stationary samples, with no assertion of
+uniform approximation over rare states.
+
+\begin{thm}[Cycle geometry]\label{geometry}
+Under \eqref{hyp}, from every subsequence one can extract a further
+subsequence and a single $q\in\{2,3,\ldots,\infty\}$ for which
+$d_q(H)\to0$. On that subsequence $v\to 1/(q-1)$, interpreted as
+zero on the circle. Conversely under \eqref{hyp}, convergence of $v$
+to this value forces $d_q(H)\to0$.
+\end{thm}
+
+For a reversible chain $H_{ij}-H_{ji}=g_j-g_i$. In every limiting
+model $g$ is constant. Thus only the two-state model can arise under
+reversibility. A one-way cycle of three phases gives the
+density $4t e^{-2t}$ for the limiting variable in \eqref{erl}.
+
+\subsection{A converse and limiting dynamics}
+Let $J_1,\ldots,J_k$ be independent samples of $\pi$, also independent
+of the walk, and put $C[k]=\max_{j\le k}T^{\rm ct}_{J_j}$. Say that
+the sampled cover approximates the full cover if for each $\epsilon>0$
+\begin{equation}\label{visible}
+ \lim_{k\to\infty}\limsup_{n\to\infty}
+       \PP_{\pi_n}(C^{\rm ct}-C[k]>\epsilon K)=0 .
+\end{equation}
+Here $n$ denotes the sequence index. We suppress it wherever possible.
+\begin{thm}[Converse]\label{converse}
+Condition \eqref{hyp} is equivalent to \eqref{visible} together with
+the following compactness property. From every subsequence one can
+extract a further subsequence on which $d_q(H)\to0$ for some fixed
+$q\in\{2,3,\ldots,\infty\}$.
+\end{thm}
+
+\begin{thm}[Process and inverse generator]\label{process}
+Along a subsequence in Theorem~\ref{geometry} there are maps
+$\varphi_n:V_n\to\mathcal X_q$ such that at stationarity
+$\varphi_n(X^{\rm ct}_{sK})$ converges in finite-dimensional distributions
+to the stationary process described after \eqref{kernel}.
+The inverse of $K(I-P)$ on the mean-zero subspace, extended by zero on
+constants, converges after transport in Hilbert--Schmidt norm to the
+operator with kernel $1-\HH_q$. Its nonzero limiting eigenvalues are
+\begin{equation}\label{spec}
+ \begin{cases}
+ \displaystyle\frac{2}{(q-1)(1-e^{2\pi\ii j/q})},
+           &q<\infty,\quad j=1,\ldots,q-1,\\[4pt]
+ \displaystyle\frac{\ii}{\pi j},&q=\infty,\quad j\in\Z\setminus\{0\}.
+ \end{cases}
+\end{equation}
+Here spectral convergence is away from zero, counting algebraic
+multiplicities. In exponential and Fourier expressions $\pi$ denotes
+the circular constant.
+\end{thm}
+
+\subsection{Scope and context}
+Kemeny's constant is a random-target hitting time \cite{KS}. Extremal
+questions for the constant itself on digraphs include \cite{Kirkland}.
+Our question concerns the ratio of two expectations for the same
+chain. For reversible chains, Aldous and Fill \cite{AF} ask for the
+lower bound $(|V|-1)\sum_{j=1}^{|V|-1}1/j$ on $\E_\pi C$.
+The two comparisons use different benchmarks. This paper does not
+settle their unrestricted order-only problem. Work on that problem
+by Goel, Long and Aquila \cite{Goel,Long,Aquila} develops the network
+and ordering methods used in the starting inequality.
+
+Theorem~\ref{uniform} below proves the uniform starting-state
+assertion. Theorem~\ref{strong} upgrades stationary geometry to all
+pairs for a fixed finite $q\ge3$ and gives a counterexample at $q=2$.
+Theorems~\ref{paths} and \ref{discover} describe paths and discovery of
+mass. Corollary~\ref{entropy} shows that bounded entropy production
+over time $K$ forces the exponential law.
+
+Section~\ref{additive} can be read directly after Section~\ref{finite}.
+It proves a bound for all reversible chains, without hypothesis
+\eqref{hyp}. It separates two possible notions of near minimality.
+When $n\to\infty$, a stationary mean cover asymptotic to $n\log n$
+requires $K=o(n\log n)$, whereas one asymptotic to $2K$ in the
+reversible setting requires $K/(n\log n)\to\infty$.
+
+The companion paper \cite{PeronvuoKemeny} supplied the finite directed
+comparison, its equality cases and a reversible stability result. We
+include the basic comparison here. Our main task is to determine all
+limiting geometries when time reversal changes the dynamics. The proof
+uses successive covers started at the previous last state. Their orders
+severely constrain one another. We apply those constraints to an infinite
+stationary sample, retaining ties and vertices of arbitrarily small mass.
+
+\section{A finite comparison with an error term}\label{finite}
+In normalized time the generator is $K(P-I)$. First allow an auxiliary
+clock. Put $L=K\operatorname{diag}(\pi)(I-P)$. Its row and column sums
+vanish. Use generator $-L$ and charge $w_i$ per unit time at $i$, where
+$w$ is a probability column. Write $H^w_{ij}$ for the mean charge
+until hitting $j$. For $w=\pi$ this gives $H$ by the first-step
+equations. Let $G$ have $(i,j)$ entry equal to mean time at $j$ before
+cover from $i$ in the auxiliary clock, before applying charges.
+Then $\pi^TG\pi=\Gamma$. The backward network with generator $-L^T$
+gives the transpose matrix $G^T$ and corresponds after charging $\pi$
+to the stationary time reversal.
+
+Indeed, for nonempty $J$ the mean occupation matrix up to first hitting
+$J$ is the inverse of the principal submatrix of $L$ outside $J$, padded
+with zero rows and columns. For $J=V$ it is zero. This follows by the
+killed first-step system. The cover matrix is the alternating sum of
+these matrices with signs $(-1)^{|J|+1}$, by inclusion-exclusion for
+the maximum of hitting times. These formulas commute with transposition.
+They also show that $g_j^w=\sum_i w_iH^w_{ij}$ is the same in both
+directions.
+
+Let $B$ be the inverse of $L$ on $\1^\perp$ extended by zero on constants.
+Applying $L$ to the mean charge vector for target $j$ gives $w-e_j$.
+Consequently
+\begin{equation}\label{solver}
+ H^w_{ij}=(e_i-e_j)^TB(w-e_j),\qquad
+ H^w_{ij}+H^w_{ji}=R_{ij}.
+\end{equation}
+The second expression is independent of $w$ and the direction.
+To avoid circularity one may initially define $K$ using a fixed
+start and then apply the next observation.
+Averaging the first one in $j$ against $w$ gives a constant $K(w)$ in
+$i$, equal to $w^TRw/2$. In particular $K(\pi)=1$, justifying the
+normalization. In the rest of the paper a star superscript denotes
+time reversal, with
+\begin{equation}\label{reverse}
+             H^*_{ij}=H_{ji}+g_j-g_i .
+\end{equation}
+This follows by centering $B$ on both sides at $\pi$, or directly
+from \eqref{solver}. Hitting means obey the triangle inequality. The
+following exact identity will also be essential for $x\ne y$,
+\begin{equation}\label{race}
+   R_{xy}\,\PP_i(T_y<T_x)=H_{ix}+H_{xy}-H_{iy}.
+\end{equation}
+Stop at the first hit of $x$ or $y$ and use the strong Markov property.
+If $x=y$ both sides are zero, with either tie convention.
+
+\subsection{A weighted discovery formula}
+For an arbitrary target set $D$ with positive probability weights
+$(b_x:x\in D)$ and any given walk and clock, list its first visits in
+reverse order as $i_1,\ldots,i_d$. Put $s_j=\sum_{\ell\le j}b_{i_\ell}$,
+$L_*=i_1$. Denote forward discovery order by $\prec$. In this paragraph
+$h_{xy}$ are mean hitting costs for the clock being used. If $C_D$ is
+the corresponding cost to cover $D$, then
+\begin{align}
+ \E_i C_D
+ &= \sum_x b_x h_{ix} + \E_i\sum_x b_x h_{xL_*}+\E_i S,\label{order}\\
+ S&=\sum_{j=2}^{d}\frac{b_{i_j}}{s_j s_{j-1}}\sum_{\ell<j} b_{i_\ell}
+   \big(h_{i_j i_\ell}+h_{i_\ell L_*}-h_{i_j L_*}\big)\ge0. \notag
+\end{align}
+The weights may differ from the charging law. For numbers $t_j$ the
+identity
+\[
+ t_1-\sum_j b_{i_j}t_j
+   =\sum_{j=2}^d\frac{b_{i_j}}{s_js_{j-1}}\sum_{\ell<j}
+           b_{i_\ell}(t_\ell-t_j)
+\]
+telescopes successive prefix averages. Apply it to the costs when
+$i_j$ is first visited. At that time the remaining set is known. Thus
+one can take conditional expectation of the whole inner sum, replacing
+$t_\ell-t_j$ there by the mean cost from $i_j$ to the corresponding
+remaining site. Only after this step use the displayed identity for
+$t_j=-h_{i_j L_*}$. This proves \eqref{order} without conditioning the
+walk on the future last site. In particular
+\begin{equation}\label{pairslack}
+ S\ge\sum_{x\prec y} b_x b_y\big(h_{xy}+h_{yL_*}-h_{xL_*}\big).
+\end{equation}
+
+\subsection{Copositivity and a typical set}
+Set $F=(G+G^T)/2-R$. We claim $w^TFw\ge0$ for every $w\ge0$.
+Minimize the quadratic form on the probability simplex. At a minimizer
+$w$ the entries of $Fw$ on $D=\supp w$ are equal to $w^TFw$ by
+first variation within that face. Choose $i\in D$ minimizing $g^w_i$
+on $D$. Apply \eqref{order} with target law $w$ and charge $w$ in
+each direction. Covering all states costs at least as much as covering
+$D$, so both $(Gw)_i$ and $(G^Tw)_i$ are at least
+$K(w)+g_i^w=(Rw)_i$. This proves the claim by homogeneity. In
+particular $\Gamma\ge2$.
+
+
+Write $\delta=\Gamma-2$, $u=F\pi$. For $z_i=\pi_i\1_{\{u_i<0\}}$,
+$0\le z^TFz\le\pi^TG\pi=\Gamma$. The quadratic at $\pi+\alpha z$
+is nonnegative for every $\alpha\ge0$. Since $\pi^Tu=\delta$,
+minimizing in $\alpha$ gives
+\begin{equation}\label{u}
+ \sum_i\pi_i|u_i|\le \delta+2\sqrt{\Gamma\delta},\qquad
+ 1+g_i+u_i=\tfrac12\big((G\pi)_i+(G^T\pi)_i\big).
+\end{equation}
+We also have $0\le g_j\le\Gamma$ and $H_{ij}\le 1+g_j$ by the
+triangle inequality averaged over an intermediate stationary target.
+These bounds hold in both directions. In particular $R\le6+o(1)$
+under \eqref{hyp}.
+
+\section{Orders seen by stationary samples}\label{sample}
+Pass to a subsequence on which $v$ and the law of $g_X$ converge,
+$X\sim\pi$. Let $m$ be the minimum of the support of the limiting law.
+Choose $\epsilon_n\downarrow0$ sufficiently slowly that
+\[
+  D=\{i: |u_i|\le\epsilon_n,\ g_i\ge m-\epsilon_n\},
+  \qquad b=\pi(\cdot\mid D)
+\]
+has $\pi(D)\to1$ and contains an $i_0$ with $g_{i_0}\to m$. This is
+possible by \eqref{u} and by first working with each fixed positive
+tolerance. All subsequent tours run until they cover $D$, including
+their starting state if it lies in $D$. Costs use the original clock
+in units of $K$. Write $L_*$ for a tour's last site, and $S$ for
+\eqref{order} in that direction with weights $b$.
+
+For either direction, uniformly in $i$ and $j$, the two weighted means
+$\sum_x b_x H_{ix}$ and $\sum_x b_xH_{xj}$ equal $1+o(1)$ and
+$g_j+o(1)$, respectively, since the kernels are bounded. Apply
+\eqref{order} to both directions and add. Each full cover dominates
+its corresponding tour. For $i\in D$, each direction separately satisfies
+\begin{equation}\label{good}
+  0\le \E_i\big[S+g_{L_*}-m+\epsilon_n\big]
+       \le 2(g_i-m)+o(1).
+\end{equation}
+Indeed, the sum of the two left-hand expectations is at most
+$2(1+g_i+u_i)-2(1+m-\epsilon_n)+o(1)$.
+The errors here are uniform. The two summands inside the expectation
+are nonnegative when the second is grouped as $g_{L_*}-m+\epsilon_n$.
+
+\subsection{An array of tours}
+Start a forward tour at $i_0$. Start the next one at the preceding
+last site, using fresh randomness, and continue. Also run a fresh
+reverse tour from the end of each forward tour. For every fixed round,
+\eqref{good} implies by induction
+\begin{equation}\label{goodround}
+                 \E S\to0,\qquad \E|g_{L_*}-m|\to0
+\end{equation}
+for both tours. Independently of these tours draw an infinite list of
+independent $b$-samples $X_1,X_2,\ldots$. For each label $y$ run
+an auxiliary forward tour from $X_y$, conditionally independent given
+the samples. We will use this last tour only on the limiting event
+$g_y=m$.
+
+Each tour orders $D$ by discovery. Divide $[0,1)$ into consecutive
+intervals of lengths $b_i$ in that order. Give every label an independent
+uniform position in its state's interval, using new randomization for
+each tour. Write $U_x$ for the position of label $x$ in the tour under
+consideration. Conditional on the tour these positions are independent
+uniforms, excluding the starting label for an auxiliary tour. Two labels
+for one state can be ordered either way. Their commute distance is zero.
+
+Retain the sample arrays $H_{xy}=H_{X_x X_y}$, $g_x=g_{X_x}$, the
+ranks in each tour and, for each main or reverse tour, the marks
+\[
+               h_x=H_{X_x L_*},\qquad d_x=R_{X_x L_*},
+\]
+using the kernel of that tour's direction for $h$. Keep the analogous
+marks for the auxiliary tours. By compactness of the laws on a countable
+product of bounded closed intervals, pass to a joint weak limit. From
+now through Section~\ref{classification} these letters denote the
+limiting arrays. Comparisons of ranks of distinct labels have no ties
+almost surely whenever the starting label is excluded as above. Thus
+bounded expressions continuous off these ties pass to the limit in
+expectation. In every main or reverse tour the ranks are dense and
+empirically uniform almost surely.
+
+Write $\aaa_y f_y=\lim_{k\to\infty}k^{-1}\sum_{y\le k} f_y$.
+A restriction below this symbol always inserts an indicator, retaining
+the full denominator $k$. Almost surely, for each fixed $x$ in each
+main or reverse tour,
+\begin{align}
+  \aaa_y H_{xy}=1,\quad \aaa_y H_{yx}=g_x,\quad \aaa_y g_y=1,
+  \qquad g_x\ge m,\label{averages}\\
+  \aaa_y h_y=m,\quad \aaa_y d_y=1+m,\quad
+  \lim_{k\to\infty}\frac1{k^2}\sum_{x,y\le k}R_{xy}^2
+                      =4(1+\lim_n v_n).\label{second}
+\end{align}
+For clarity, at finite $n$, conditioning on the tours and on the fixed
+sample if present, the mean-square errors of the averages are
+$O(1/k)+o_n(1)$ by boundedness, \eqref{goodround} and $\pi(D)\to1$.
+For the double average only index pairs with overlap contribute to
+the variance, and its diagonal affects the mean by $O(1/k)$.
+Pass first to the limit at fixed $k$, then use summability along
+$k=\ell^2$ and boundedness to interpolate. This argument also applies
+with the reversed kernel. Throughout, countably many almost sure
+statements are imposed simultaneously.
+
+\subsection{Saturated triangle inequalities}
+Write $x<y$ when $U_x<U_y$ in the current tour. Sampling two labels
+in \eqref{pairslack} and using \eqref{goodround} gives almost surely
+\begin{equation}\label{sat}
+  H_{xy}=h_x-h_y \quad(x<y),\qquad
+  H_{xz}=H_{xy}+H_{yz}\quad(x<y<z).
+\end{equation}
+The reversed tour uses $H^*$. For the auxiliary tour from $X_y$,
+\eqref{sat} holds among the other labels on $\{g_y=m\}$. To see this,
+multiply the pair slack by a continuous cutoff in $g_y$ that is
+one at $m$, between zero and one, and zero beyond distance $\eta$
+from $m$. Conditional on $X_y$ the other samples are independent of
+this tour. By \eqref{good} the weighted expectation is at most
+$2\eta+o(1)$. Send $n\to\infty$ and then $\eta\downarrow0$.
+
+The original triangle inequalities and \eqref{sat} imply
+\begin{align}
+  \max(R_{xy},R_{yz})\le R_{xz}\le R_{xy}+R_{yz}
+       &\quad(x<y<z),\label{mono}\\
+   R_{xy}\le d_x,\qquad d_x\ge d_y
+       &\quad(x<y).\label{monod}
+\end{align}
+For instance $H_{yx}\le H_{yz}+H_{zx}$ gives $R_{xy}\le R_{xz}$.
+The same reasoning applies to a triple ending at $L_*$, by the
+first identity of \eqref{sat}. These assertions include ties in state.
+By \eqref{averages}--\eqref{sat}, with $t=1+m$,
+\begin{equation}\label{profile}
+  h_x=t-\aaa_{y<x} R_{xy},\qquad
+  g_x=m-h_x+\aaa_{y>x} R_{xy}.
+\end{equation}
+In particular $0\le h_x\le 6(1-U_x)$ and
+$0\le g_x-m\le6(1-U_x)$.
+
+\subsection{How a new tour can change the order}\label{transitions}
+Use unstarred notation for a main forward tour. Conditional on its
+history and the samples, consider the new comparison of a pair $x<y$.
+The reverse tour from its last site puts $y$ before $x$ almost surely
+if $R_{xy}>0$. In fact, the finite conditional probability of putting
+$x$ first, multiplied by $R_{xy}$, is by \eqref{race} and \eqref{reverse}
+\[
+       H^*_{L_* y}+H^*_{yx}-H^*_{L_* x}
+                    =h_y+H_{xy}-h_x ,
+\]
+which vanishes in the limit. Hence \eqref{profile} for the reverse
+tour bounds $g_x-m$ by the forward sum over $y<x$ of $R_{xy}$
+with the same averaging convention. We have the two-sided estimate
+\begin{equation}\label{edges}
+              0\le g_x-m\le6\min(U_x,1-U_x).
+\end{equation}
+
+Write $<'$ for the next main forward order and $<^{(y)}$ for the
+auxiliary order from sample $y$. For $x<y$ and $x<y<z$, respectively,
+the following identities hold for conditional probabilities given
+the data so far, denoted by $\mathcal F$.
+\begin{align}
+ R_{xy}\PP(y<'x\mid\mathcal F)&=d_x-d_y,\label{flip}\\
+ R_{xz}\PP(z<^{(y)}x\mid\mathcal F)&=R_{xy}.\label{restart}
+\end{align}
+For \eqref{flip} the finite expression is
+$H_{L_* x}+H_{xy}-H_{L_* y}$, with $H_{L_* x}=d_x-h_x$.
+For \eqref{restart} it is $H_{yx}+H_{xz}-H_{yz}$.
+Both simplify by \eqref{sat}. Here $\mathcal F$ contains the sampled
+kernel and marks and ranks of main tours up to and including the
+current one, excluding the new and auxiliary tours. To pass conditional
+equalities to the limit, first multiply each finite identity by a
+bounded continuous function of finitely many of the indicated old
+coordinates and the indicated old rank comparisons. Rank ties have
+limiting probability zero. The resulting limit identities extend to
+all bounded old-data tests by the monotone class theorem. Keeping the
+factor $R$ throughout handles repeated samples. In particular all these
+rules can be used after choosing labels measurably from the old arrays.
+
+
+\section{Classification of the limiting orders}\label{classification}
+We work almost surely in one main tour. The proof applies to every
+main tour simultaneously. Let
+\[
+           A=\sup_x d_x,\qquad B_0=\inf_x d_x .
+\]
+The marks are nonincreasing with rank. On the dense set of ranks they
+therefore have a monotone extension to $[0,1]$ (values at sampled
+points are retained). The empirical law $\mu$ of the marks exists
+and is the law of this function of a uniform variable, since bounded
+monotone functions and their continuous transforms are Riemann
+integrable. Its mean is $t$ and its support has endpoints $B_0,A$.
+For any value $c$, the labels with $d_x=c$ occupy an interval up to
+its endpoints, so their frequency is $p_c=\mu\{c\}$, simultaneously
+for all $c$.
+
+We use a simple observation about exceptional labels. The arrays for
+the main tours are invariant in law under finite permutations of sample
+labels. If a bounded nonnegative quantity attached equivariantly to
+each label has zero empirical average almost surely, then it vanishes
+for every label almost surely, by taking expectations. The same holds
+for a double average and all distinct pairs. The observation can be
+restricted to any invariant event. In particular no label lies outside
+the support of $\mu$. Indeed, apply it to each rational open interval
+of zero empirical mass, including the indicator of that zero-mass event.
+
+\begin{lem}[Distance to the end]\label{end}
+For every label $x$, $\lim_{U_z\uparrow1}R_{xz}=d_x$.
+\end{lem}
+\begin{proof}
+The limit exists and is at most $d_x$ by \eqref{mono}--\eqref{monod}.
+Let $a_x$ be the nonnegative shortfall. For $x<z$ it is at most
+$d_x-R_{xz}$. For fixed $z$ the upper empirical average over all $x$
+of $a_x$ is bounded by
+\[
+     t-(1+g_z)+12(1-U_z)\le12(1-U_z).
+\]
+Here we used $\aaa_x R_{xz}=1+g_z$, dropping a tail in the $R$ sum
+and bounding $a_x$ on that tail. Take $U_z\uparrow1$ and apply the
+exceptional-label observation.
+\end{proof}
+
+\subsection{The six possible orders of three labels}
+Fix $x<y<z$, and write $a=R_{xy}$, $b'=R_{yz}$, $c=R_{xz}$.
+For an order $ijk$ the triangle slack is $H_{ij}+H_{jk}-H_{ik}$.
+Using \eqref{sat} for the current order gives the entire table.
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$xyz$ & $xzy$ & $yxz$ & $yzx$ & $zxy$ & $zyx$\\
+\midrule
+$0$ & $b'$ & $a$ & $c-a$ & $c-b'$ & $a+b'-c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only zero entries are allowed in another forward order satisfying
+\eqref{sat}. This table will also be used for auxiliary tours on
+their event of saturation.
+
+\begin{lem}[Distinct levels]\label{levels}
+For $d_x>d_y$ the distance is determined by the two levels and $B_0$.
+\[
+ \begin{array}{lll}
+  B_0=0: & R_{xy}=d_x-d_y,\\
+  B_0>0: & d_y=B_0,\quad R_{xy}=d_x .
+ \end{array}
+\]
+\end{lem}
+\begin{proof}
+We have $x<y$ and $0<d_x-d_y\le a\le d_x$. For $d_y=0$ this
+suffices. Otherwise take $z$ tending to the right endpoint. Then
+$c\to d_x$ and $b'\to d_y$ by Lemma~\ref{end}, so eventually $c>b'>0$.
+An inversion of $x,y$ in the next tour has positive conditional
+probability by \eqref{flip}.
+
+If $d_x-d_y<a$, then $c<a+b'$ for all sufficiently late $z$.
+Only $yzx$ permits the inversion, so $c=a$ for each such $z$,
+and $a=d_x$. The only orders available are $xyz$ and $yzx$.
+Neither inverts $y,z$, so \eqref{flip} forces $d_y=d_z$. Hence
+$d_y=B_0>0$.
+
+If $d_x-d_y=a$, eventually $c>\max(a,b')$. The inversion now occurs
+with probability one, forcing $zyx$. Thus $d_y-d_z=b'$ by
+\eqref{flip}, and passage to the end gives $B_0=0$.
+\end{proof}
+
+\subsection{Positive infimum}
+Suppose $B_0>0$. If all $d_x=A$, then all $R_{xy}\le A=t$.
+Since $\aaa_y R_{xy}=1+g_x\ge t$, equality holds in the average for
+every $x$. To see that it holds for every distinct pair, apply
+bounded convergence to the average for fixed $x$, using exchangeability
+of the other labels. Thus $R_{xy}=A$ for all distinct labels,
+$g_x=m=1$, and $A=2$. By \eqref{profile}, $h_x=2-2U_x$, giving
+\begin{equation}\label{circle}
+                         H_{xy}=\HH_\infty(U_x,U_y).
+\end{equation}
+
+If the marks are nonconstant, Lemma~\ref{levels} leaves just two
+levels $A>B_0$ of positive frequencies. Their cross distances equal
+$A$. For any $x$ in the lower block, $R_{xy}\le d_y$ for all $y$,
+so $\aaa_y R_{xy}\le t$. Again equality holds, $g_x=m$, and the
+within-block distances between distinct labels are all $B_0$ by the
+same exchangeability argument. Pick a label $w$ in the first block
+and $x<y<z$ in the second. In the auxiliary tour from $y$, $z$
+precedes $x$ with probability one by \eqref{restart}. But the triple
+$w,x,z$ has distances $(A,B_0,A)$. The table allows only $wxz$
+and $xzw$. This contradiction eliminates the nonconstant case.
+
+\subsection{Zero infimum}
+Suppose $B_0=0$. Distinct mark levels have distance equal to their
+absolute difference. In particular $1+g_x\ge d_x-t$ by averaging
+$R_{xy}\ge d_x-d_y$. Let $U_x\downarrow0$ in \eqref{edges} to get
+\begin{equation}\label{A}
+                              A\le2t .
+\end{equation}
+Consider a label at any interior level $c\in(0,A)$. Distances within
+this level are at most $c$ by \eqref{monod} and at most $A-c$ by
+\eqref{mono} using an earlier label at a higher level. For $Z\sim\mu$,
+with expectations here taken for the fixed realized measure, this gives
+\begin{equation}\label{interior}
+  t\le1+g_x\le \E|Z-c|+p_c\min(c,A-c).
+\end{equation}
+The chord of $z\mapsto |z-c|$ between zero and $A$ gives the identity
+\begin{align}
+ t-\E|Z-c|
+ &= c(2t/A-1)+
+    \E\frac{2\min(c,Z)(A-\max(c,Z))}{A}\notag\\
+ &\ge c(2t/A-1)+2p_c c(1-c/A)
+ \ge p_c\min(c,A-c).\label{chord}
+\end{align}
+All inequalities must be equalities. In particular $A=2t$ and
+$\mu$ is supported on $\{0,c,A\}$, since the nonnegative integrand
+is strictly positive throughout $(0,A)$. The sampled interior value
+is in the support, hence $p_c>0$ and $c=A/2$. Both endpoints have
+positive mass. For all labels at this middle level $g_x=m$ and all
+their pairwise distances off the diagonal equal $c$, by saturation
+of \eqref{interior} and exchangeability.
+
+Choose $w<x<y<z<v'$ at levels $A,c,c,c,0$. In the auxiliary tour
+from $y$ the endpoint labels $w,v'$ must enclose both $x$ and $z$,
+since the table for each triple with the two endpoints has distances
+$(c,c,2c)$. The triple $w,x,z$ has all three distances $c$ and
+allows only cyclic permutations. As $w$ is first or last among this
+triple, $x$ must precede $z$. This contradicts \eqref{restart} as
+before. There are no interior labels.
+
+\subsection{A rotation forces equal masses}\label{rotation}
+Only $A$ and zero remain, with positive frequencies. The final block
+of zeros has mass $p=1-t/A\in(0,1)$. It is a single equivalence class
+for the relation $R_{xy}=0$, and its distance to all other labels is
+$A$. The triangle inequality makes this an equivalence relation, and
+\eqref{mono} makes its classes intervals in the order. The diameter
+of the sample is $A$. In the next order the positive-infimum case
+cannot occur, since there are distinct labels at zero distance.
+Consequently the next final block has the same mass $p$ because the
+diameter and $t$ have not changed. This holds at every round.
+
+By \eqref{flip}, every pair crossing the final block is inverted with
+probability one. Every positive-distance pair in its complement
+retains its order. Thus on the ordered set of classes each step moves
+exactly the last class to the front. This conclusion applies
+simultaneously to all pairs, including in the presence of classes
+of zero frequency. While a positive fraction of the original order
+remains unselected, the next last class must be drawn entirely from
+that remainder and have frequency $p$. After $\lfloor 1/p\rfloor$
+steps a remainder of frequency strictly between zero and $p$ is
+therefore impossible. Hence $p=1/q$ for an integer $q\ge2$.
+The $q$ selected classes occupy consecutive rank intervals of length
+$1/q$ in the original order. There are no sampled labels left between
+them, since no rank equals a rational boundary almost surely.
+
+Every pair of different classes has distance $A$, since one of the
+classes becomes terminal. Thus $1+g_x=(1-1/q)A=t$ for every $x$.
+Averaging gives $m=1$ and $A=2q/(q-1)$. The formula for $h_x$ in
+\eqref{profile} now yields
+\begin{equation}\label{finitecycle}
+                  H_{xy}=\HH_q(\lfloor qU_x\rfloor,\lfloor qU_y\rfloor).
+\end{equation}
+This completes the order classification.
+
+\subsection{From the sample to the kernel}
+In \eqref{circle} the empirical double average of $R^2$ is $4$.
+In \eqref{finitecycle} it is $4q/(q-1)$. By \eqref{second} the choice
+of $q$ is therefore deterministic along the extracted subsequence,
+including $q=\infty$. At finite $n$, conditional on the first tour,
+sample a state with law $b$ and its uniform interval position. This
+couples $b$ to a uniform phase, using the rank itself on the circle
+or its bin $\lfloor qU\rfloor$ otherwise. The expected squared error
+of two independent draws conditional on this tour, averaged over
+the tour, tends to zero by the two-label limit just proved. The
+discontinuities of the model kernels have zero probability for the
+limiting independent uniform ranks. Some deterministic tour achieves
+at most this error. Mix its coupling with the product of the law on
+$D^c$ and uniform phase, using weight $\pi(D^c)$ for the latter.
+Boundedness makes the additional error $o(1)$. This proves the
+compactness assertion of Theorem~\ref{geometry}. The formula for $v$
+also follows directly by taking second moments under a coupling.
+Uniqueness of the possible $q$ at a given limiting $v$ gives the last
+assertion by the subsequence principle.
+
+
+\section{From geometry to cover times}\label{times}
+We first prove the stationary law and the converse, then remove the
+starting-law restriction from the conclusions.
+
+\subsection{Hitting a target and covering a sample}
+All times in the proofs below are Poissonized and divided by $K$
+unless otherwise stated. For a fixed target $j$ the killed occupation
+kernel relative to $\pi$ is
+\begin{equation}\label{kill}
+                    Z_j(i,y)=H_{ij}+H_{jy}-H_{iy}.
+\end{equation}
+Indeed this vanishes for $i=j$ and for $y=j$. Applying $K(I-P)$ in
+$i$ gives $\1_{\{i=y\}}/\pi_y$ away from $j$, using
+$K(I-P)H_{\cdot j}=\1-e_j/\pi_j$. The boundary system is invertible.
+For independent $\pi$-samples $Y_1,\ldots,Y_\ell$ with $Y_0=i$,
+\begin{equation}\label{mom}
+ \E_i (T_j^{\rm ct}/K)^\ell
+  =\ell!\,\E\prod_{a=1}^\ell Z_j(Y_{a-1},Y_a).
+\end{equation}
+Integrate over the ordered simplex of $\ell$ times before killing
+and apply the Markov property. In particular uniformly bounded $H$
+gives a common exponential moment near zero for these hitting times.
+
+Suppose along a subsequence that $H$ is bounded and $d_q(H)\to0$.
+Choose couplings with vanishing squared error. Draw $k+1$ independent
+coupled pairs, the first for the starting state $I$, the next $k$ for
+targets. Select a target $J$ furthest forward from the starting phase
+in the model, breaking ties by sample index. For every other sampled
+target $z$ the strong Markov property and \eqref{race} give
+\begin{equation}\label{late}
+ \E_I (T_z^{\rm ct}-T_J^{\rm ct})^+/K
+       =H_{Jz}\PP_I(T_J<T_z)\le H_{Iz}+H_{zJ}-H_{IJ}.
+\end{equation}
+The right side is zero in the model. Its expectation is $o(1)$ for
+fixed $k$, since selection uses only a finite list. Thus the sampled
+cover and the chosen hitting time differ by $o(1)$ in normalized
+$L^1$.
+
+Use \eqref{mom} with additional independent coupled pairs for the
+$Y_a$. For each fixed $\ell$, every factor can be replaced in mean
+by its model version with total error $o(1)$, by boundedness and
+the pairwise coupling bound. This applies also to the selected pair
+by summing errors over its $k$ possible indices. On a finite cycle
+the corresponding hitting time is a sum of $D_k$ independent
+exponentials of rate $(q-1)/2$, where $D_k$ is the greatest number
+of forward steps to any of the $k$ sampled phases. An empty sum is
+zero. On the circle the kernel \eqref{kill} equals twice the
+indicator that $y$ lies on the forward arc from $i$ to $j$, up to
+null endpoints. In \eqref{mom} this requires the $\ell$ samples to
+be in order on that arc. If the longest sampled forward distance
+is $D_k\in[0,1)$, the resulting moment is $(2D_k)^\ell$ conditional
+on the phases. Moment determinacy follows from the exponential bound.
+Thus $C[k]/K$ converges in law and mean to the described random time.
+
+As $k\to\infty$ these model times converge in law and mean to a sum
+of $q-1$ exponentials of rate $(q-1)/2$ on the finite cycle, and
+to $2$ on the circle. Write $W_q$ for this limit, in units of $K$.
+Under \eqref{hyp} we consequently have
+\begin{equation}\label{dif}
+     \lim_{k\to\infty}\limsup_n
+           \E_\pi(C^{\rm ct}-C[k])/K=0
+\end{equation}
+on the chosen subsequence, by subtraction of means. This proves
+convergence in law of $C^{\rm ct}/K$ there. It gives \eqref{dif} on
+the entire sequence as well. Otherwise choose a subsequence with a
+positive lower bound for $k$ increasing to infinity. Monotonicity
+then gives that bound for every fixed $k$ along a further subsequence
+with a limiting model, a contradiction.
+
+\subsection{Uniform tails and the converse}\label{tails}
+Whenever the stationary laws of $C^{\rm ct}/K$ are tight, so are the
+laws from all starts. Hit an independent stationary target first, at
+mean cost one, then cover anew. The second cost has the stationary
+law unconditionally. For $p(s)=\max_i\PP_i(C^{\rm ct}>sK)$, the Markov
+property gives $p(s+t)\le p(s)p(t)$. A common $s$ with $p(s)\le1/2$
+therefore gives uniform exponential tails. Under \eqref{hyp} the
+stationary means already imply tightness. This proves convergence in
+all positive moments.
+
+For sufficiency in Theorem~\ref{converse}, \eqref{visible} gives
+tightness at stationarity since $\E_\pi C[k]/K\le k$. The preceding
+argument gives a bounded $\Gamma$ and hence a bounded $H$. On any
+further subsequence with a limiting kernel, the sampled-cover result
+and \eqref{visible} imply convergence to $W_q$ by testing bounded
+Lipschitz functions. Uniform tails give convergence of means to two.
+Every subsequence permits this extraction, proving the converse.
+The reverse implication follows from Theorem~\ref{geometry} and
+\eqref{dif}.
+
+\subsection{No exceptional starting states}\label{allstarts}
+\begin{thm}[Uniformity in the start]\label{uniform}
+Under \eqref{hyp} one has $\sup_i|\E_i C/K-2|\to0$.
+On each subsequence of Theorem~\ref{geometry} the conclusion
+\eqref{erl}, including all positive moments, holds for every sequence
+of initial states or initial laws.
+\end{thm}
+\begin{proof}
+Fix a subsequence with model $q$. The column means $g$ converge to
+one in $L^2(\pi)$ by the coupling and Jensen's inequality. Use
+\eqref{order} on the set $\{g\ge1-o(1)\}$ with threshold chosen
+slowly enough that its mass tends to one, and weights equal to
+conditioned stationary mass. The first term is uniformly $1+o(1)$,
+and the second at least $1-o(1)$ as in \eqref{good}. Hence
+$\gamma_i=\E_i C/K\ge2-o(1)$ uniformly, so
+$\sum\pi_i|\gamma_i-2|\to0$.
+
+Choose $l=q$ representatives for finite $q$, or any fixed $l\ge3$
+on the circle. Label them $w_0,\ldots,w_{l-1}$, with desired phases
+$\theta_j=j$ on the finite cycle and $\theta_j=j/l$ on the circle.
+They may be chosen so that
+\begin{align}
+  &\gamma_{w_j}=2+o(1),\qquad
+   H_{w_i w_j}=\HH_q(\theta_i,\theta_j)+o(1),\label{rep1}\\
+  &\int \left(|H_{w_j y}-\HH_q(\theta_j,u)|
+            +|H_{y w_j}-\HH_q(u,\theta_j)|\right)d\rho(y,u)=o(1).
+       \label{rep2}
+\end{align}
+For finite $q$ sample the representatives independently conditional on
+their phases. On the circle condition on small disjoint neighborhoods
+of the desired points. With fixed neighborhood sizes all integrated
+coupling errors tend to zero in mean by division by the fixed
+conditioning probabilities. Shrink the neighborhoods slowly. Translates
+of the circle kernel are continuous in $L^1$, and the target
+off-diagonal values are continuous at the distinct phase pairs.
+This gives simultaneous deterministic choices. In particular the
+representatives are distinct eventually.
+
+Let $\sigma$ be the first hit of the representative set in normalized
+time. For arbitrary $z$,
+\[
+  \frac1l\sum_j H_{z w_j}=\E_z\sigma+
+      \E_z\left[\frac1l\sum_j H_{X_\sigma w_j}\right],
+\]
+where $X$ here runs in normalized time. The term in brackets tends
+uniformly to one on the finite cycle and $1-1/l$ on the circle by
+\eqref{rep1}. For the left side, assign each coupled $(y,u)$ to the
+representative of the same phase, or to the next grid point clockwise
+on the circle. Each is assigned mass $1/l$. Integrate
+$H_{z w_j}\le H_{zy}+H_{y w_j}$ for this assignment. By \eqref{rep2}
+the resulting bound is $1+o(1)$ on the finite cycle and
+$1+1/l+o(1)$ on the circle. Thus
+\begin{equation}\label{quick}
+ \sup_z\E_z\sigma\le e_l+o(1),\qquad
+ e_l=0\ \text{on a finite cycle},\quad e_l=2/l\ \text{on the circle}.
+\end{equation}
+Restarting the cover at $\sigma$ bounds every $\gamma_z$ above by
+$2+e_l+o(1)$. Send $l\to\infty$ in the circle case. This proves
+the uniform mean claim.
+
+For a start at $w_i$ the time to its predecessor $w_{i-1}$, indices
+taken cyclically, converges by \eqref{mom} and
+\eqref{rep1}--\eqref{rep2} to $W_q$ on the finite cycle and to the
+constant $2-2/l$ on the circle. The remaining factors in \eqref{mom}
+involve ordinary independent samples, so the same bounded product
+argument applies. The mean gap from this time to the full cover is
+$e_l+o(1)$. From any $z$ the full cover lies between the time from
+$\sigma$ to the predecessor of the first representative hit and
+$\sigma$ plus a fresh full cover from that representative. Indeed no
+representative was visited before $\sigma$. The expected difference
+between these bounds is at most $2e_l+o(1)$. This proves convergence
+uniformly against bounded Lipschitz tests, letting $l$ increase at
+the end on the circle. Uniform tails prove the moment assertions.
+
+Finally in the natural coupling the Poissonized time is a sum of $C$
+independent unit exponentials conditional on the discrete path. Thus
+$\E_i(C^{\rm ct}-C)^2=\E_i C$, giving the discrete conclusion if
+$K\to\infty$. Jensen's inequality transfers exponential moment bounds
+to the step count in units of $K$.
+\end{proof}
+This proves Theorem~\ref{quant} except for the examples below.
+
+
+\section{Rare states and uniform cycle geometry}\label{rare}
+For a finite limiting cycle of at least three phases the stationary
+approximation actually controls every pair of states. This relies
+on the cover hypothesis as well as the geometry.
+
+\begin{thm}[Uniform geometry for three or more phases]\label{strong}
+Under \eqref{hyp}, if $d_q(H)\to0$ for fixed $3\le q<\infty$,
+there are surjections $\varphi:V\to\Z/q\Z$ with
+$\varphi_*\pi\to\nu_q$ and
+\begin{equation}\label{sup}
+           \max_{z,y}|H_{zy}-\HH_q(\varphi(z),\varphi(y))|\to0 .
+\end{equation}
+This fails in general when $q=2$.
+\end{thm}
+
+\begin{proof}
+Use the finite representatives in \eqref{rep1}--\eqref{rep2}. It
+suffices to prove $\max_z\min_i R_{z w_i}\to0$. Then assign each state
+to a closest representative. The triangle inequality in each direction
+gives \eqref{sup}, and \eqref{rep2} implies that a coupled sample is
+assigned to its coupled phase with probability tending to one.
+
+Suppose to the contrary that along a subsequence some $z=z_n$ stays
+at positive commute distance from all representatives. Take limits
+\[
+ a_i=\lim H_{w_i z},\qquad b_i=\lim H_{z w_i},\qquad
+ \eta_i=\lim\PP_z(X_\sigma=w_i)
+\]
+along a further subsequence. By \eqref{quick},
+$b_i=\sum_j\eta_j\HH_q(j,i)$, so the $b_i$ average to one. If $a_i=0$
+then $b_k\ge\HH_q(i,k)$ for every $k$ by the triangle inequality.
+Averaging forces equality throughout, including $b_i=0$, a contradiction.
+Hence all $a_i>0$.
+
+Abbreviate $T_{w_i}$ to $T_i$ within this proof and use normalized
+times. From $w_i$ the mean cover and the mean of $T_{i-1}$ both tend
+to two. Consequently
+\[
+     \PP_{w_i}(T_{i-1}<T_z)\, H_{w_{i-1}z}
+        =\E_{w_i}(T_z-T_{i-1})^+ \longrightarrow0.
+\]
+Thus $z$ is visited before the predecessor with probability tending to
+one, for every representative start. Equation \eqref{race} also gives
+\begin{equation}\label{insert}
+                         a_i+b_{i-1}=2
+\end{equation}
+by applying it to the race of $z$ and the predecessor from $w_i$.
+The representatives themselves are discovered in cyclic order with
+probability tending to one from each $w_i$, by \eqref{rep1},
+\eqref{race} and a finite union bound.
+
+Take $j$ with $\eta_j>0$. From $w_{j+1}$, the probability of hitting
+$z$ before $w_{j-1}$ tends to zero. Otherwise the next representative
+after that hit could be $w_j$ with probability bounded away from zero,
+contradicting the order $w_{j-1}$ before $w_j$ from $w_{j+1}$.
+Here $q\ge3$ ensures distinct indices. Since $z$ precedes $w_j$ from
+$w_{j+1}$ with high probability, the strong Markov property gives
+$\PP_{w_{j-1}}(T_z<T_j)\to1$. From $w_{j-1}$ the next distinct
+representative must be $w_j$ with high probability. Restarting at
+$z$ therefore forces $\supp\eta\subseteq\{j-1,j\}$. This holds
+for each $j$ in that support. For $q\ge3$ the support must be a
+singleton $\{j\}$. But now $b_{j-1}=2$ and \eqref{insert} forces
+$a_j=0$, the final contradiction.
+
+For the exception take the path with endpoints $0,1$ and middle
+point $z$. Each endpoint jumps to $z$ with probability $\alpha$
+and otherwise holds, and $z$ chooses either endpoint equally.
+The stationary masses are $1/(2+2\alpha)$ at each endpoint and
+$\alpha/(1+\alpha)$ at $z$. The mean time from one endpoint to the
+other is $2/\alpha+2$, and the times from an endpoint to $z$ and
+from $z$ to that endpoint have means $1/\alpha$ and $1/\alpha+2$, respectively. Thus
+$K=1/\alpha+1/(1+\alpha)$, $\Gamma\to2$ and $d_2(H)\to0$ as
+$\alpha\downarrow0$, while the normalized commute from $z$ to
+either endpoint tends to two. The two-phase commute takes only the
+values zero and four.
+\end{proof}
+
+\begin{cor}[Bounded clocks]\label{bounded}
+If $K$ stays bounded under \eqref{hyp}, then after further extraction
+and relabeling, the state count is a fixed $q$ and
+$P\to(1-p)I+pS_q$ for $0<p\le1$, where $S_q$ shifts forward by
+one. The step cover converges from any start to the sum of $q-1$
+independent geometric variables of parameter $p$ on $\{1,2,\ldots\}$.
+\end{cor}
+\begin{proof}
+The trace of the inverse on mean-zero functions is $K$ before time
+normalization, as also shown by the kernel formula below. Each
+nontrivial eigenvalue $\lambda$ of $P$ has
+$\Re(1/(1-\lambda))\ge1/2$, so $|V|\le2K+1$. Extract a fixed order
+and convergent matrices. All unnormalized hitting means are bounded.
+The limiting matrix is irreducible since each target is hit with
+probability at least $1/2$ in a common finite time from every start.
+The hitting means and stationary masses converge by the finite
+linear systems. Distinct states have positive limiting distance and
+all masses stay positive. Thus the limiting coupling of zero error
+cannot have a circle coordinate (draw two phases at the same state),
+and for a finite cycle it identifies states and phases bijectively.
+The limiting hitting matrix is the directed cycle matrix times
+$\lim K$. Its first-step equations determine $P$ uniquely, since the
+centered inverse below determines the generator on mean-zero functions.
+This gives $p=(q-1)/(2\lim K)$. The limiting cover in steps follows
+by convergence of finite path probabilities and the uniform tails.
+\end{proof}
+
+
+\section{Dynamics and spectrum}\label{dynamics}
+We prove Theorem~\ref{process} and the following path version. Write
+$X(s)$ for the chain observed at Poissonized time $sK$.
+\begin{thm}[Paths]\label{paths}
+Under \eqref{hyp} on a subsequence with a fixed model, the phase maps
+can be chosen with the following properties.
+\begin{enumerate}
+\item For $3\le q<\infty$ the phase paths converge in the Skorokhod
+$J_1$ topology on any bounded time interval to the forward jump chain,
+for any sequence of starts with convergent initial phases. Jointly
+with the paths, $C^{\rm ct}/K$ converges to the time of its
+$(q-1)$st jump.
+\item On the circle, for every $T<\infty$ and $\epsilon>0$,
+\[
+ \sup_i\PP_i\left(\sup_{0\le s\le T}
+  \operatorname{dist}_{\T}(\varphi(X(s)),\varphi(i)+s/2)>\epsilon
+                                         \right)\to0 ,
+\]
+where $\operatorname{dist}_{\T}$ is shortest arc distance modulo one.
+\end{enumerate}
+\end{thm}
+
+\subsection{The centered inverse}
+Let $B_n$ be the inverse of $K(I-P)$ on $L^2_0(\pi)$ extended by zero
+on constants. Its kernel relative to $\pi$ is
+\begin{equation}\label{inverse}
+                        B_n(i,j)=g_j-H_{ij}.
+\end{equation}
+Indeed both marginals of this kernel vanish. Applying $K(I-P)$ gives
+the identity minus stationary averaging by the equation preceding
+\eqref{mom}. The trace of $B_n$ is $\sum_i\pi_i g_i=1$.
+
+Use the couplings in Theorem~\ref{geometry}. In $L^2(\rho_n)$ embed
+the two spaces as functions of their respective coordinates and
+extend both operators by zero on the corresponding orthogonal
+complements. Denote by $B_q^\circ$ the model operator with kernel
+$1-\HH_q$. By Jensen's inequality for the column means,
+\[
+   \|B_n-B_q^\circ\|_{\hs}
+   \le 2\left(\E_{\rho_n\otimes\rho_n}
+                   |H_{IJ}-\HH_q(x,y)|^2\right)^{1/2}\to0 .
+\]
+This is the asserted transport. The model operator is normal and
+compact. The Fourier functions $e_j(x)=\exp(2\pi\ii jx/q)$ on
+the finite cycle or $e_j(x)=\exp(2\pi\ii jx)$ on the circle diagonalize
+it. Summing the geometric derivative or integrating by parts gives
+exactly \eqref{spec}, denoted by $\beta_j$.
+
+For completeness, away from the closed model spectrum including zero,
+the model resolvent has norm at most the reciprocal of the distance
+to this set. Norm convergence and the Neumann series exclude any
+other nonzero limit point. Around each isolated nonzero eigenvalue
+choose a small circle separating it from all others and from zero.
+Integration of the resolvents on this contour gives spectral projections
+whose norm difference tends to zero. Projections within distance less
+than one have equal ranks, by injectivity of each on the other's range.
+This proves the assertion with multiplicities even though the
+approximating matrices need not be normal.
+
+\subsection{Measurable phases and stationary dynamics}
+In the coupled space $B_n e_1$ is state-measurable and converges
+in $L^2$ to $\beta_1 e_1$. Choose a phase $\varphi(i)$ whose first
+character is nearest to $(B_n e_1)(i)/\beta_1$. Its distance to
+$e_1(x)$ is bounded by twice the approximation error for the paired
+$(i,x)$. Thus $\varphi_*\pi\Rightarrow\nu_q$ and, for each fixed
+Fourier mode, $f_j=e_j\circ\varphi$ differs from $e_j(x)$ by
+$o(1)$ in $L^2(\rho_n)$. For $3\le q<\infty$ the maps of
+Theorem~\ref{strong} have the same property and may be used directly.
+
+For each nonconstant mode put $u_j=B_n f_j/\beta_j$, and
+$\mathcal L_n=K(P-I)$. Then
+\begin{equation}\label{gen}
+ \|u_j-f_j\|_2\to0,\qquad
+  \mathcal L_n u_j=-(f_j-\pi f_j)/\beta_j,\qquad \pi f_j\to0.
+\end{equation}
+The stationary semigroup is an $L^2$ contraction by Jensen's
+inequality. Integrating the derivative of
+$e^{(s-a)\mathcal L_n}e^{-a/\beta_j}u_j$ from $a=0$ to $s$ gives,
+uniformly on bounded intervals,
+\[
+        \|e^{s\mathcal L_n} f_j-e^{-s/\beta_j} f_j\|_2=o(1).
+\]
+Successive conditioning gives convergence of products of characters
+at finitely many times, since multiplication by characters preserves
+norm and adds indices. Fourier approximation then proves the stated
+stationary finite-dimensional convergence, including the case $q=2$.
+
+\subsection{Path convergence on a finite cycle}
+When $3\le q<\infty$, \eqref{sup} and convergence of the phase masses
+give \eqref{gen} and the semigroup approximation in the supremum norm.
+This proves convergence of finite-dimensional distributions from
+arbitrary converging phases. To check tightness, take the first mode.
+For all starts $i$, uniformly in $0\le s\le h$,
+\[
+ \E_i|f_1(X(s))-f_1(i)|^2
+   =2-2\Re\big(\overline{f_1(i)}(e^{s\mathcal L_n}f_1)(i)\big)
+   \le O(h)+o(1).
+\]
+The bound holds after any bounded stopping time by the strong Markov
+property. As different phase values have a fixed positive separation,
+Aldous's tightness criterion \cite{Aldous} applies. Together with the
+finite-dimensional convergence to the stochastically continuous jump
+chain this proves the $J_1$ assertion.
+
+The first time all phases have been seen is bounded above by the
+full cover. It converges jointly with the path to the time of the
+$(q-1)$st jump. Indeed on a finite alphabet $J_1$ convergence aligns
+the visited phases exactly under time changes tending uniformly to
+the identity on compact intervals with continuity endpoints. The
+limiting visit time is finite almost surely, so one may first work
+on a long compact interval and then let it grow. The phase cover has
+uniformly integrable tails by Section~\ref{tails}. Its mean tends
+to two, as does the full mean from every start by
+Theorem~\ref{uniform}. Their nonnegative difference thus tends to
+zero in $L^1$, proving the joint statement.
+
+\subsection{The circle and all starting states}
+In this case $\beta_1=\ii/\pi$. Set $u=u_1$, $f=f_1$.
+Then $\|\mathcal L_n u-\ii\pi u\|_2\to0$ and $u$ is uniformly
+bounded by \eqref{inverse}. At stationarity the martingale
+\[
+  M_s=u(X(s))-u(X(0))-\int_0^s\mathcal L_n u(X(a))\,da
+\]
+satisfies
+\[
+ \E_\pi|M_T|^2
+   = T\sum_{x,y}\pi_x K P_{xy}|u(y)-u(x)|^2
+   =-2T\Re\ip{u}{\mathcal L_n u}_{\pi}\longrightarrow0 .
+\]
+The equality follows from the jump quadratic variation and
+stationarity, and the limit uses the purely imaginary drift.
+Doob's inequality and integration of the drift error (or Gronwall's
+inequality) give
+\begin{equation}\label{rot}
+   \E_\pi\sup_{s\le T}
+      |u(X(s))-e^{\ii\pi s}u(X(0))|^2\longrightarrow0 .
+\end{equation}
+Moreover $\big||u(X(0))|-1\big|\to0$ in probability. Equation \eqref{rot}
+therefore holds as a uniform approximation to unit modulus along
+the whole stationary path on a fixed interval. With probability at
+least $1-\Gamma/6$ such a path visits every state by time six.
+Intersecting these events shows $\max_i \big||u(i)|-1\big|\to0$.
+
+Replace the phase map by the argument of $u$ divided by $2\pi$ modulo
+one, which changes its stationary character by $o(1)$ in $L^2$.
+To make \eqref{rot} uniform in the start, stop a stationary path upon
+first hitting $i$. It does so by time six with probability uniformly
+bounded below. A deviation greater than $\epsilon$ from rotation in
+the following $T$ units forces a deviation greater than $\epsilon/2$
+for the original path on $[0,6+T]$, by the triangle inequality and
+unit modulus of the rotation factor. Apply the strong Markov property
+and \eqref{rot}. This proves Theorem~\ref{paths} on the circle.
+
+
+
+\section{Discovery of stationary mass and the cost of direction}\label{mass}
+The last visit time is only one statistic of a tour. There is also
+a limit law for the full mass discovered during the tour. In this
+section write $\tau_y=T_y^{\rm ct}/K$ and $D=C^{\rm ct}/K$.
+
+\begin{thm}[Discovery measure]\label{discover}
+Under \eqref{hyp} on a subsequence with a fixed model, form the random
+probability measure
+\[
+                        M_n=\sum_{y\in V}\pi_y\delta_{\tau_y}.
+\]
+For arbitrary initial laws, the joint limit of $(M_n,D)$ is
+\begin{equation}\label{masslaw}
+ \begin{cases}
+  \displaystyle\left(\frac1q\sum_{j=0}^{q-1}\delta_{S_j},S_{q-1}\right),
+   & 2\le q<\infty,\\[6pt]
+  (\mathrm{Unif}[0,2],2), & q=\infty,
+ \end{cases}
+\end{equation}
+where $S_0=0$ and the successive gaps are independent exponentials
+of rate $(q-1)/2$. The measure coordinate has the $1$-Wasserstein
+topology. On the circle the mass discovered by time $sK$ converges
+in probability, uniformly over $s\ge0$, to $\min(s/2,1)$.
+\end{thm}
+
+\begin{proof}
+First suppose $q$ is finite and start at a representative $w_i$ of
+Section~\ref{allstarts}. From any start the expected absolute difference
+between $\tau_y$ and $\tau_z$ is at most $R_{yz}$ by the strong Markov
+property at the earlier hit. Couple every $y$ with its phase $j$ and
+use \eqref{rep2}. It follows that
+\[
+   \E W_1\left(M_n,\frac1q\sum_{j=0}^{q-1}\delta_{\tau_{w_j}}\right)
+     \le\int R_{y w_j}\,d\rho(y,j)\longrightarrow0 .
+\]
+By \eqref{race} the representatives are discovered in cyclic order
+with probability tending to one. The successive passage times obtained
+by waiting for each next representative in cyclic order are independent
+by the strong Markov property. Each converges to the exponential law
+specified above by \eqref{mom} and \eqref{rep1}--\eqref{rep2}. Their
+sum agrees with the time of the predecessor on the order event, and
+$D-\tau_{w_{i-1}}$ tends to zero in mean by Theorem~\ref{uniform}.
+This gives the joint convergence from any representative.
+
+For an arbitrary start let $\sigma$ be as in \eqref{quick}. Replace
+all first visits by the first visits at or after $\sigma$, still
+timed from zero. These new times dominate the old ones. The expected
+$\pi$-weighted sum of the differences is \emph{exactly} $\E\sigma$,
+because the mean time to a stationary target equals one from every
+state both before and after the restart. This controls the Wasserstein
+error under the coupling by equal state labels. The new cover also
+dominates the old one and the difference has expectation $o(1)$ by
+\eqref{quick} and Theorem~\ref{uniform}. Removing the time shift now
+costs $o(1)$ in mean. This proves \eqref{masslaw} for finite $q$,
+including two phases.
+
+On the circle the phase distribution of $\pi$ converges to uniform,
+hence its discrepancy on all arcs tends to zero by partitioning into
+a fixed fine grid and then refining. By Theorems~\ref{uniform}
+and \ref{paths}, with probability tending to one the cover time is
+within $\eta$ of two and every visit up to that time has phase
+within $\eta$ of deterministic rotation. Outside the arc of radius
+$2\eta$ around the initial phase this pins down each $\tau_y$ to
+within $2\eta$ of twice its forward phase distance from the initial
+phase. The exceptional arc has mass at most $4\eta+o(1)$ uniformly.
+The times are bounded by $2+\eta$ on this event. Sending $\eta$ to
+zero gives the Wasserstein limit and the asserted uniform convergence
+of distribution functions, by continuity of the limiting distribution.
+\end{proof}
+
+\subsection{An entropy obstruction to more than two phases}
+For a stationary transition write
+\[
+ \mathfrak e(P)=\sum_{x,y}\pi_x P_{xy}
+              \log\frac{\pi_xP_{xy}}{\pi_yP_{yx}},
+\]
+with zero terms omitted and a positive numerator over zero giving
+infinite entropy production. This measures the relative entropy of one
+stationary step against its reversal.
+\begin{cor}\label{entropy}
+Under \eqref{hyp}, if $\limsup K\mathfrak e(P)<\infty$, the normalized
+Poissonized cover converges from every start to a mean-one exponential.
+Along every limiting model with three or more phases, including the
+circle, $K\mathfrak e(P)\to\infty$.
+\end{cor}
+\begin{proof}
+Compare a stationary Poissonized trajectory of length $sK$ to its
+reversal, retaining the clock events. Conditional on the number of
+steps the log likelihood ratio is a sum of the one-step log ratios,
+so the relative entropy is $sK\mathfrak e(P)$. By the log-sum
+inequality it dominates the relative entropy of any finite statistic
+of the ordered endpoint phases against its reversed version.
+
+For finite $q\ge3$, take the indicator of a forward displacement
+of one phase. By Theorem~\ref{process} its limiting success probabilities
+in the two directions are
+\[
+ a_s=\PP(\poi(\lambda s)\equiv1\bmod q),\qquad
+ b_s=\PP(\poi(\lambda s)\equiv q-1\bmod q),\qquad \lambda=(q-1)/2 .
+\]
+As $s\downarrow0$, $a_s\sim\lambda s$ and
+$b_s\sim(\lambda s)^{q-1}/(q-1)!$. The binary relative entropy
+divided by $s$ grows as $\lambda(q-2)\log(1/s)$. Taking the chain
+limit first and then $s\downarrow0$ proves divergence. On the circle
+take $s=1/2$ and a small arc around displacement $1/4$. The forward
+probability tends to one and the reversed probability to zero, which
+suffices. Theorem~\ref{geometry} now leaves only $q=2$ under bounded
+entropy production in units of $K$.
+\end{proof}
+
+
+
+\section{An additive lower bound for all reversible chains}\label{additive}
+This section is independent of the limit classification. It uses
+the finite comparison in Section~\ref{finite}. Here $n=|V|\to\infty$,
+$L=\log n$, and all times are in \emph{steps}. Write
+$F_0=\E_\pi C$, $h_{ij}=\E_i T_j$, $r_{ij}=h_{ij}+h_{ji}$,
+$b_j=\E_\pi T_j$. For an integer $m\ge1$ put
+$Q_m=\sum_{t=0}^{m-1}P^t$ and $a_i(m)=Q_m(i,i)$.
+The notation $[u]_+$ means $\max(u,0)$.
+
+\begin{thm}[Additive return bounds]\label{ret}
+For all irreducible reversible chains, uniformly in the stationary law,
+holding probabilities and graph, one has
+\begin{equation}\label{plainadd}
+ \boxed{\quad \E_\pi C\ \ge\ K+n\log n-O(n\log\log n).\quad}
+\end{equation}
+More generally, for absolute constants $c_1,c_2$ and all sufficiently
+large $n$, simultaneously for every even $2\le m\le 2n$,
+\begin{equation}\label{onescale}
+ F_0\ge K+(1-c_1/L)\,[\log(n/m)-c_2\log L]_+\,\tr Q_m .
+\end{equation}
+One can also sum returns at different scales in a single inequality,
+\begin{equation}\label{multiscale}
+ F_0\ge K+(1-c_1/L)
+ \sum_{t=0}^{n-1}\tr(P^t)
+     \left[\log\frac{n}{t+1}-c_2\sqrt{L\log L}\right]_+ .
+\end{equation}
+\end{thm}
+
+For example, for fixed $0<\alpha<1$, the coefficient retained for
+returns at times of order $n^\alpha$ in \eqref{multiscale} is
+$(1-\alpha-o(1))\log n$. The single-scale bound at $m=2$ gives
+\eqref{plainadd}. More generally it retains the entire initial segment
+of the return trace with an error of order $\log\log n$ in the
+coefficient for any fixed power of $\log n$. Compare Goel's
+leading-order bound and criteria for large $K$ or a large individual
+return trace \cite[Theorems 1.1--1.2]{Goel}. The argument below
+keeps the initial random-target cost and uses the same permutation
+for contributions at different scales.
+
+\subsection{Resistance and a permutation of targets}
+Since $P$ is self-adjoint on $L^2(\pi)$, for even $m$ and
+$f=\1_{\{i\}}/\pi_i-\1_{\{j\}}/\pi_j$,
+\[
+ r_{ij}=\ip{f}{(I-P)^{-1}f}_\pi
+        \ge\ip{f}{Q_m f}_\pi
+   =\frac{a_i(m)}{\pi_i}+\frac{a_j(m)}{\pi_j}
+                       -2\frac{Q_m(i,j)}{\pi_j}.
+\]
+The inverse is on mean-zero vectors. The first equality is
+\eqref{inverse} in steps. The inequality follows from
+$\lambda^m/(1-\lambda)\ge0$ for every nonconstant eigenvalue.
+Also $2h_{ij}=r_{ij}+b_j-b_i$ by \eqref{reverse}.
+
+Fix a class $S$ of size $s\ge1$. Suppose the largest to smallest
+ratio within $S$ is at most $1+\eta$ for $\pi_i$ and for each
+$a_i(m)$ on a given list of $J$ increasing even scales $\mathcal M$.
+Suppose also that the oscillation of $b_i$ on $S$ is at most $w$.
+Use superscripts $+,-$ for class maxima and minima. In the rest
+of the proof $\eta=1/L$, $w=F_0/L^3$, and $L$ is sufficiently large.
+
+Expose an independent uniform permutation of $S$ in the order
+$Y_1,\ldots,Y_s$. Let $B_j$ be the time to cover the first $j$ targets.
+Following the permutation argument of Matthews \cite{Matthews},
+the event that $Y_j$ is unvisited at $B_{j-1}$ has probability $1/j$.
+Indeed conditional on the unordered first $j$ targets and the whole
+walk, the last discovered one has probability $1/j$ to be $Y_j$.
+For the increment itself, use the strong Markov property at
+$B_{j-1}$ with the list known. If $x=X_{B_{j-1}}$, the conditional
+mean increment is the event indicator times $h_{xY_j}$. For
+$2\le j\le s/2$ and any $m\in\mathcal M$ the preceding resistance
+bound gives
+\begin{equation}\label{incr}
+ \E(B_j-B_{j-1})
+ \ge \frac1j\left(\frac{a^-(m)}{\pi^+}-\frac w2\right)
+                   -\frac{m}{(s-j+1)\pi^-}.
+\end{equation}
+For the last term we drop the event indicator and condition only on
+the previous targets and the walk up to $B_{j-1}$. Then $Y_j$ is
+uniform over the remaining $s-j+1$ labels, and the relevant row of
+$Q_m$ is nonnegative with sum $m$. This conditioning order is
+important.
+
+\subsection{Keeping the first hit and summing the scales}
+At index $j\ge2$ choose the largest listed $m$ satisfying
+\[
+           j\le u_m:=\frac{s\,a^-(m)}{mL^2},
+\]
+or ignore the increment if there is none. Since $a^-(m)\le m$,
+any such $j$ is at most $s/2$. The last term of \eqref{incr} is at
+most $2(1+\eta)/L^2$ times $a^-(m)/(j\pi^+)$. Multiply by
+$\pi(S)$ and use $\pi(S)\ge s\pi^+/(1+\eta)$ and
+$\sum_{i\in S}a_i(m)\le s(1+\eta)a^-(m)$. For the chosen scale
+$m_j$ this gives
+\begin{equation}\label{pay}
+ \pi(S)\E(B_j-B_{j-1})\ge
+    \frac{1-O(1/L)}{j}\sum_{i\in S}a_i(m_j)-\frac{\pi(S)w}{2j}.
+\end{equation}
+
+Write $M=\max\mathcal M$ and let $m(t)$ be the first listed scale
+exceeding $t$, for $0\le t<M$. For every $2\le j\le u_{m(t)}$
+the chosen scale is at least $m(t)$, hence $(P^t)_{ii}$ contributes
+to $a_i(m_j)$. Nonnegativity allows us to count each time $t$ in
+this way, since the partial sum contains all such terms together.
+The sum of $1/j$ for these $j$ is at least
+$[\log u_{m(t)}-1]_+$. The first target has expected hitting time
+$s^{-1}\sum_{i\in S}b_i$ from stationarity. Its contribution after
+multiplication by $\pi(S)$ is at least
+$(1+\eta)^{-1}\sum_{i\in S}\pi_i b_i$.
+
+Partition the full state space into $N$ such classes. The weighted
+sum of their expected cover times is at most $F_0$ since
+$\sum_S\pi(S)=1$. Summing the first hits pays at least $K/(1+\eta)$.
+The total error from $w$ in \eqref{pay} is $O(F_0/L^2)$.
+For a class and a scale with $s\,a^-(m)\ge n e^{-d}$ we can use
+\[
+          [\log u_m-1]_+\ge
+           [\log(n/m)-d-2\log L-1]_+ .
+\]
+For a class and scale failing this condition, the loss from inserting
+the right side for all times assigned to this scale is at most
+$L\sum_{i\in S}a_i(m)\le L(1+\eta)n e^{-d}$.
+Take $d=\log(NJ)+5\log L$ to bound the combined loss by
+$O(n/L^4)$. As $F_0\ge n-1$, we obtain
+\begin{align}
+ (1+O(1/L))F_0
+ &\ge K+(1-O(1/L))\,A,\label{addwork}\\
+ A&=\sum_{t=0}^{M-1}\tr(P^t)
+       [\log(n/m(t))-\log(NJ)-7\log L-1]_+ .\notag
+\end{align}
+Here the $O(1/L)$ on the left also absorbs the loss in $K$, since
+$K\le F_0/2$. In fact $F_0\ge K+(1-O(1/L))A$. If $F_0\ge K+A$
+there is nothing to show. Otherwise $F_0<2A$ by $K\le F_0/2$,
+and the error on the left of \eqref{addwork} can be absorbed in $A$.
+
+\subsection{Counting the classes}
+It suffices to treat $F_0\le n^3$. Otherwise $F_0-K\ge F_0/2$
+dominates either return sum, each bounded by $2n^2 L$. In the
+remaining case $1/\pi_i\le1+\max_j h_{ji}\le1+K+F_0$ by the
+return-time formula. Geometric bins of ratio $1+1/L$ for $\pi_i$
+and for $1\le a_i(m)\le 2n$ use $O(L^2)$ bins per coordinate.
+Equal intervals of width $w$ for $0\le b_i\le F_0$ use at most
+$1+L^3$ bins. The joint partition has
+$\log(NJ)=O((J+1)\log L)$. A single scale proves \eqref{onescale}.
+
+For \eqref{multiscale} put $D_0=\sqrt{L\log L}$. Take the numbers
+$\exp(k D_0)$ for integers $k\ge0$ below the cutoff $n$, rounding
+each up to the next even integer, and include $n$ rounded up to
+an even integer. Remove duplicates. Then $J=O(1+L/D_0)$ and
+$m(t)\le 3e^{D_0}(t+1)$ for $t<n$. It follows that
+$\log(NJ)=O(D_0)$ and \eqref{addwork} gives \eqref{multiscale}.
+This completes the proof of Theorem~\ref{ret}.
+
+\subsection{Consequences at the two different minima}
+\begin{cor}\label{sizes}
+For reversible chains the following conclusions hold.
+\begin{enumerate}
+\item If $F_0\sim n\log n$, then $K=o(n\log n)$ and for every
+fixed $0<\alpha<1$,
+\[
+        \sum_{t=1}^{\lfloor n^\alpha\rfloor}\tr(P^t)=o(n).
+\]
+In fact $F_0\le n\log n+O(n)$ forces
+\[
+  K+(\log n)\sum_{t=1}^{\lfloor n^\alpha\rfloor}\tr(P^t)
+                        = O_\alpha(n\log\log n).
+\]
+\item If $F_0/(2K)\to1$, then $K/(n\log n)\to\infty$.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+For the first part, isolate $t=0$ in \eqref{multiscale}. For
+$1\le t\le n^\alpha$ all remaining coefficients are at least
+$(1-\alpha-o(1))\log n$. For the sharper statement use \eqref{addwork}
+with just two scales, $2$ and the least even integer strictly above
+$n^\alpha$. Then $\log(NJ)=O(\log L)$, the coefficient at zero
+is $L-O(\log L)$ and those at $1\le t\le n^\alpha$ are at least
+$(1-\alpha)L-O(\log L)$. The multiplicative loss $O(1/L)$ costs
+only $O(n)$ under the stated upper bound on $F_0$.
+
+For the second part we give the extra argument, since the additive
+bound alone gives only a constant lower bound on $K/(n\log n)$.
+Suppose on a subsequence $K=O(n\log n)$. The limiting model is
+$q=2$ by reversibility. Use the two representatives of
+Section~\ref{allstarts}. By \eqref{rep2} there are two disjoint
+sets $A_i$ consisting of states within normalized commute distance
+$o(1)$ of $w_i$, with union of stationary mass $1-o(1)$.
+Take the threshold to zero sufficiently slowly.
+
+Here is a useful elementary estimate. Every set $S$ of size
+$s\ge c n$ for fixed $c>0$ needs expected time at least
+$c' s\log n/\pi(S)$ to cover from any start for all large $n$,
+where $c'>0$ is an absolute constant. Indeed at least half the states
+in $S$ have mass at most $2\pi(S)/s$. For each such state $x$ and
+any other state $y$,
+$r_{xy}\ge1/\pi_x$ by the positive return time to $x$ on a trip
+from $x$ through $y$ and back. Bin $b_x$ into intervals of width
+$s/(4\pi(S))$. There are $O(\log n)$ bins since $F_0=O(n\log n)$.
+The largest bin has order at least a constant times $n/\log n$ and
+all directed mean hitting times between distinct points in it are
+at least $s/(8\pi(S))$. The permutation argument above, retaining
+increments from $j=2$ through the entire bin, proves the estimate.
+
+The complement of $A_0\cup A_1$ must therefore have size $o(n)$,
+since its mass vanishes and $F_0=O(n\log n)$. Some $A_i$ has size
+at least $n/3$ along a further subsequence. Start at the other
+representative. The mean time to enter $A_i$ is at least
+$(2-o(1))K$, because the remaining mean time to $w_i$ after entry
+is $o(K)$. But from the first point of entry, covering $A_i$ still
+requires expected time at least a constant times $n\log n$.
+This contradicts Theorem~\ref{uniform}.
+\end{proof}
+
+There is also a size restriction in the directed case. At a fixed
+finite limiting $q$ and $n\to\infty$, one necessarily has $K/n\to
+\infty$. The $q-1$ nonzero limiting eigenvalues in \eqref{spec}
+sum to one, already the entire trace of \eqref{inverse}. The
+remaining $n-q$ nonconstant eigenvalues each have real part at
+least $1/(2K)$, which proves the assertion. The next section gives
+examples showing that the different growth requirements in the
+directed and reversible cases are sharp.
+
+
+\section{Realizations and a necessary qualification}\label{examples}
+A uniform directed cycle with no holding and $n\to\infty$ has
+$K=(n-1)/2$ and $C=n-1$ in steps. Its limiting law is the constant
+in \eqref{erl}. For fixed $q$ the directed $q$-cycle realizes the
+corresponding Erlang law exactly under Poissonization.
+
+For examples of growing order with a fixed number $q$ of phases,
+replace each phase by $m$ states. At each step advance one phase with
+probability $p$ and stay in the current phase otherwise. Choose a uniform
+state in the resulting phase independently. Stationarity is uniform.
+From a state in a different phase, at forward distance $d$, the mean
+time to a specified target is
+\[
+                    d/p+q(m-1).
+\]
+Indeed from a different state in the target phase the mean is $qm$,
+since the one-step transition law is identical to that from the
+target, whose mean positive return time is $qm$. Averaging over the
+first uniform state in the target phase proves the formula. Thus
+\begin{equation}\label{exampleK}
+                K=q(m-1)+(q-1)/(2p).
+\end{equation}
+
+Write $\mathcal H_m=\sum_{i=1}^m1/i$. For $p=m^{-2}$ a given phase
+visit ends before all its states have been seen with probability at
+most $p m\mathcal H_m$. To see this, expose an infinite sequence
+of within-phase draws independently of the exit coins. A union bound
+up to the coupon collection time gives the claim, even discarding
+the arrival draw. In one round of $q$ phases, the expected time to
+enter the last phase is $(q-1)/p$. The extra time spent there until
+coverage of that phase or exit has expectation at most $m\mathcal H_m$.
+If any phase visit failed, allow a completely new round from the next
+phase, finishing the current round first. For precision, if one of
+the first $q-1$ visits failed, we may spend the entire last holding
+time, of mean $1/p$, at extra expected cost at most
+$(q-1)m\mathcal H_m$ by independence. Therefore, for the worst mean
+cover $M$,
+\[
+ M\le (q-1)/p+q m\mathcal H_m+qpm\mathcal H_m M .
+\]
+This proves $\Gamma\to2$ by \eqref{exampleK}. The phase map gives
+$d_q(H)\to0$ and all the laws of Theorem~\ref{quant} are realized.
+
+In fact the proof requires only $p m\log m\to0$. For $q=2$ this
+construction is reversible. Taking $p=1/(m\log m\,f(m))$ with
+$f(m)\to\infty$ arbitrarily slowly realizes the reversible threshold
+of Corollary~\ref{sizes} up to an arbitrarily slowly diverging factor.
+
+Now take $p=1/(m\sqrt{\log m})$ for large $m$. The same formulas
+still give uniform convergence \eqref{sup} of the hitting matrix.
+However even one phase requires at least $m\mathcal H_{m-1}$ further
+within-phase draws on average after its first state is known.
+Consequently $\Gamma\to\infty$. This explains the sampled-cover
+condition in Theorem~\ref{converse}. The mean hitting geometry alone
+can miss a large coupon collection cost.
+
+For a directed realization closer to the linear scale, use $q$
+phases with $m$ positions each. Advance deterministically through
+positions $0,\ldots,m-1$. At the end return to position zero of
+the same phase with probability $1-p$, or to position zero of the
+next phase with probability $p$. Stationarity is uniform. From
+position zero, reaching position $j$ at forward phase distance $d$
+has mean $dm/p+j$, so
+\[
+           K=(m-1)/2+(q-1)m/(2p).
+\]
+The mean cover from position zero is exactly $2K$, by waiting until
+the end of the last new phase. From any position the mean is at
+most $m+2K$, by restarting at the first reset. For $p\to0$ we have
+$\Gamma\to2$ and $d_q(H)\to0$. Indeed within a phase a target behind
+the starting position may be missed at the reset, with probability
+$p$ and conditional extra mean at most $(q-1)m/p+m$. Thus all
+within-phase means are $O_q(m)$, and triangle inequalities compare
+all interphase means with those from position zero up to $O_q(m)$.
+Taking $1/p$ arbitrarily slowly divergent attains the directed
+threshold up to the same qualification.
+
+\begingroup\setlength{\parskip}{1.2pt}\small
+\section{Checks and scope of verification}
+The accompanying program uses rational arithmetic. It solves the first
+two Poissonized cover moments both by killed matrices with
+inclusion-exclusion and by a recursion on visited sets. It compares
+the results for every starting state and checks the hitting, reversal,
+residual and race identities. The $1{,}782$ cases include all $1{,}625$
+strongly connected loopless simple directed graphs on two through four
+labeled vertices with equal outgoing probabilities. The program also
+checks $2{,}880$ individual hitting moments through order six on
+directed cycles.
+
+A second program checks \eqref{incr} and the truncated resistance
+bound on $821$ reversible examples. It uses exact inclusion-exclusion
+averaged over subsets to compute the permutation increments. There
+are $24{,}213$ resistance and $9{,}705$ increment inequalities.
+An additional $1{,}344$ evaluations use the formulas for a uniform
+refresh chain, with $851$ strictly positive lower bounds. The program
+also checks the directed scan formula on twelve examples.
+
+A separate finite test works on putative atomic limits after merging
+zero distances. It uses integer distances from one to the grid maximum
+and positive integer weights up to four, each vector reduced to
+greatest common divisor one. It fixes a saturated order, enforces
+\eqref{mono}, and checks the minimum-row requirements at the two
+ends. For every label minimizing the weighted row sum of $R$, a
+saturated tour starting there must end at a minimizer. Every pair
+ordering of positive race probability must occur in such a tour.
+Triangle slacks and race numerators are unchanged on adding a potential
+difference to $H$. Thus for this test one may set forward entries
+to zero and backward entries to the corresponding commute distances.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ Classes & Grid maximum & Metric and weight pairs & End minima & Survivors\\
+ \midrule
+ 2 & 5 & 11 & 1 & 1\\
+ 3 & 5 & 2,090 & 26 & 1\\
+ 4 & 5 & 140,771 & 691 & 1\\
+ 5 & 3 & 432,076 & 1,853 & 1\\
+ \bottomrule
+\end{tabular}
+\end{center}
+Only equal weights with constant off-diagonal distance survive each
+grid. These finite checks test identities and necessary restrictions.
+The limit classification, the treatment of diffuse mass and uniformity
+over starting states rely on the proofs above. 
+\subsection*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\endgroup
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Aldous}
+D. Aldous, \emph{Stopping times and tightness},
+\href{https://doi.org/10.1214/aop/1176995579}{Annals of Probability 6},
+1978, 335--340.
+\bibitem{AF} D. Aldous and J. A. Fill, \emph{Reversible Markov Chains and
+Random Walks on Graphs}, unfinished monograph, 2002, recompiled 2014.
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch6.S6.html}{Chapter 6, Open Problem 6.30}.
+\bibitem{Aquila} W. Aquila, \emph{The Aldous--Fill stationary cover-time
+bound at small and large orders}, \href{https://hexagonmath.org/pdf/2612.05108v1}{Hexagon 2612.05108v1}, 2026.
+See Sections 2--3 for optimal starting laws and discovery order identities.
+\bibitem{Goel} D. Goel, \emph{The Aldous--Fill (1994) cover-time conjecture
+holds asymptotically for all weighted chains and exactly for trees,
+cycles, and unicyclic graphs},
+\href{https://hexagonmath.org/2612.00837}{Hexagon 2612.00837}, 2026.
+\bibitem{KS} J. G. Kemeny and J. L. Snell, \emph{Finite Markov Chains},
+Springer, 1976.
+\bibitem{Kirkland} S. Kirkland, \emph{Fastest expected time to mixing
+for a Markov chain on a directed graph},
+\href{https://www.sciencedirect.com/science/article/pii/S0024379510003812}{Linear Algebra and its Applications 433}, 2010, 1988--1996.
+\bibitem{Long} C. D. Long, \emph{A four-state counterexample to Goel's
+Kron-gap conjecture and a strict local minimum for cover time},
+\href{https://hexagonmath.org/2612.00978}{Hexagon 2612.00978v1}, 2026.
+\bibitem{Matthews} P. Matthews, \emph{Covering problems for Markov chains},
+Annals of Probability 16, 1988, 1215--1228.
+\bibitem{PeronvuoKemeny} T. Peronvuo, \emph{Cover time is at least twice
+Kemeny's constant}, companion preprint, 26 December 2026.
+\end{thebibliography}
+\end{document}
+
